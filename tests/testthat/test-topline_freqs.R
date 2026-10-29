@@ -254,7 +254,7 @@ test_that("grouped topline", {
 
   expect_equal(base_ns_s_var, 1)
   expect_equal(base_ns_m_var, 1)
-  expect_equal(ns_s_var, c(1, 1))
+  expect_equal(ns_s_var, c(1, 1, 0))
   expect_equal(result_m_var, .5)
 })
 
