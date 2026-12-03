@@ -1,5 +1,14 @@
 # Changelog
 
+## y2municipal (development version)
+
+### Bug fixes
+
+- [`topline_freqs()`](https://y2analytics.github.io/y2municipal/reference/topline_freqs.md)
+  on grouped data no longer drops answer values that only appear in
+  later groups, and reports 0 instead of `NA` for values a group did not
+  select (#16).
+
 ## y2municipal 0.2.4
 
 ### New features
