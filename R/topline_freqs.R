@@ -233,13 +233,23 @@ topline_freqs <- function(
         )
       ) %>%
       purrr::reduce(
-        dplyr::left_join,
+        dplyr::full_join,
         by = c(
           'variable',
           'prompt',
           'value',
           'label',
           'stat'
+        )
+      ) |>
+      dplyr::arrange(
+        .data$variable,
+        .data$value
+      ) |>
+      dplyr::mutate(
+        dplyr::across(
+          .cols = tidyselect::starts_with(c('n ', 'result ')),
+          .fns = \(x) dplyr::if_else(is.na(x) & .data$stat == 'percent', 0, x)
         )
       )
 
